@@ -24,11 +24,15 @@ const googleEnabled =
   Boolean(process.env.GOOGLE_CLIENT_SECRET) &&
   !process.env.GOOGLE_CLIENT_ID?.startsWith("your_");
 
-const vercelUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
-  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-  : process.env.VERCEL_URL
-  ? `https://${process.env.VERCEL_URL}`
-  : "";
+const vercelOrigins = [
+  process.env.VERCEL_PROJECT_PRODUCTION_URL,
+  process.env.VERCEL_BRANCH_URL,
+  process.env.VERCEL_URL,
+]
+  .filter((host): host is string => Boolean(host))
+  .map((host) => `https://${host}`);
+
+const vercelUrl = vercelOrigins[0] || "";
 
 export const auth = betterAuth({
   database: mongodbAdapter(db, {
@@ -40,13 +44,17 @@ export const auth = betterAuth({
     process.env.NEXT_PUBLIC_APP_URL ||
     vercelUrl ||
     "http://localhost:3000",
-  trustedOrigins: [
-    process.env.BETTER_AUTH_URL || "",
-    process.env.NEXT_PUBLIC_APP_URL || "",
-    vercelUrl,
-    "http://localhost:3000",
-    "http://127.0.0.1:3000",
-  ].filter(Boolean),
+  trustedOrigins: Array.from(
+    new Set(
+      [
+        process.env.BETTER_AUTH_URL || "",
+        process.env.NEXT_PUBLIC_APP_URL || "",
+        ...vercelOrigins,
+        "http://localhost:3000",
+        "http://127.0.0.1:3000",
+      ].filter(Boolean)
+    )
+  ),
   emailAndPassword: {
     enabled: true,
     minPasswordLength: 6,
