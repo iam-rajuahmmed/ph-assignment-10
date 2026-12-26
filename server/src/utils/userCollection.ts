@@ -1,5 +1,9 @@
 import mongoose from 'mongoose';
 import { UserRole } from '../middleware/auth';
+import { importEsm } from './esmImport';
+
+// Preserves static reference for serverless dependency tracers without executing require() at runtime
+export const __traceUserDeps = () => require('better-auth/crypto');
 
 export interface DbUser {
   id: string;
@@ -71,7 +75,9 @@ export async function createCredentialUser(input: {
     throw new Error('EMAIL_EXISTS');
   }
 
-  const { hashPassword } = await import('better-auth/crypto');
+  const { hashPassword } = await importEsm<typeof import('better-auth/crypto')>(
+    'better-auth/crypto'
+  );
   const hashedPassword = await hashPassword(input.password);
   const now = new Date();
   const userObjectId = new mongoose.Types.ObjectId();

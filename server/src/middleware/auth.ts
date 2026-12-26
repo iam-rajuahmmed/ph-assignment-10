@@ -1,6 +1,20 @@
 import { Request, Response, NextFunction } from 'express';
-import { createRemoteJWKSet, importJWK, jwtVerify, JWK } from 'jose';
+import type { JWK } from 'jose';
 import mongoose from 'mongoose';
+import { importEsm } from '../utils/esmImport';
+
+type JoseModule = typeof import('jose');
+let josePromise: Promise<JoseModule> | null = null;
+
+function getJose(): Promise<JoseModule> {
+  if (!josePromise) {
+    josePromise = importEsm<JoseModule>('jose');
+  }
+  return josePromise;
+}
+
+// Preserves static reference for serverless dependency tracers without executing require() at runtime
+export const __traceAuthDeps = () => require('jose');
 
 export type UserRole = 'admin' | 'operator' | 'customer';
 
@@ -42,6 +56,8 @@ async function getKeyFromDb(kid?: string): Promise<(CryptoKey | Uint8Array) | nu
   const docs = await db.collection('jwks').find({}).toArray();
   const nextCache: CachedJwk[] = [];
 
+  const { importJWK } = await getJose();
+
   for (const doc of docs) {
     try {
       const rawPub =
@@ -80,6 +96,7 @@ async function verifyBetterAuthJwt(token: string) {
   }
 
   const issuer = process.env.BETTER_AUTH_URL || 'http://localhost:3000';
+  const { jwtVerify, createRemoteJWKSet } = await getJose();
 
   const dbKey = await getKeyFromDb(kid);
   if (dbKey) {
