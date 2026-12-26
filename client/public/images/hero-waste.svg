@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="560" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ECFDF5"/>
+      <stop offset="100%" stop-color="#D1FAE5"/>
+    </linearGradient>
+    <linearGradient id="truck" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#059669"/>
+      <stop offset="100%" stop-color="#047857"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="560" rx="32" fill="url(#bg)"/>
+  <circle cx="660" cy="110" r="70" fill="#A7F3D0" opacity="0.7"/>
+  <circle cx="130" cy="450" r="90" fill="#6EE7B7" opacity="0.35"/>
+  <!-- City Skyline -->
+  <rect x="70" y="210" width="75" height="190" rx="10" fill="#A7F3D0"/>
+  <rect x="160" y="160" width="90" height="240" rx="10" fill="#6EE7B7" opacity="0.75"/>
+  <rect x="540" y="185" width="85" height="215" rx="10" fill="#A7F3D0"/>
+  <rect x="640" y="235" width="70" height="165" rx="10" fill="#6EE7B7" opacity="0.75"/>
+  <!-- Road -->
+  <rect x="40" y="400" width="720" height="24" rx="12" fill="#065F46"/>
+  <!-- Eco Truck -->
+  <rect x="230" y="250" width="230" height="135" rx="18" fill="url(#truck)"/>
+  <path d="M460 285H535C555 285 572 299 576 319L585 365C587 376 579 385 568 385H460V285Z" fill="#10B981"/>
+  <rect x="480" y="302" width="66" height="40" rx="8" fill="#ECFDF5"/>
+  <circle cx="295" cy="395" r="32" fill="#064E3B"/>
+  <circle cx="295" cy="395" r="14" fill="#D1FAE5"/>
+  <circle cx="525" cy="395" r="32" fill="#064E3B"/>
+  <circle cx="525" cy="395" r="14" fill="#D1FAE5"/>
+  <!-- Recycling Symbol on Truck -->
+  <circle cx="345" cy="317" r="40" fill="#ECFDF5" opacity="0.22"/>
+  <path d="M345 292L363 322H327L345 292Z" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M335 332H355" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+  <!-- Sorting Bins -->
+  <rect x="95" y="325" width="44" height="75" rx="8" fill="#0EA5E9"/>
+  <rect x="90" y="317" width="54" height="12" rx="6" fill="#0284C7"/>
+  <rect x="150" y="325" width="44" height="75" rx="8" fill="#10B981"/>
+  <rect x="145" y="317" width="54" height="12" rx="6" fill="#059669"/>
+  <rect x="615" y="325" width="44" height="75" rx="8" fill="#F59E0B"/>
+  <rect x="610" y="317" width="54" height="12" rx="6" fill="#D97706"/>
+  <!-- Floating Leaf Badges -->
+  <g transform="translate(290, 95)">
+    <rect width="220" height="58" rx="29" fill="#FFFFFF"/>
+    <circle cx="30" cy="29" r="18" fill="#D1FAE5"/>
+    <path d="M24 34C24 26 30 20 38 20C38 28 32 34 24 34Z" fill="#059669"/>
+    <rect x="60" y="19" width="130" height="8" rx="4" fill="#065F46"/>
+    <rect x="60" y="33" width="90" height="7" rx="3.5" fill="#6EE7B7"/>
+  </g>
+</svg>
